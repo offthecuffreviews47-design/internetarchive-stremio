@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: internet-archive-stremio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /manifest.json
+    envVars:
+      - key: NODE_ENV
+        value: production
